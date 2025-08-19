@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Practica Variables en JavaScript" />
+    <meta name="keywords" content="JavaScript, Variables, Practica" />
+    <meta name="author" content="Seba Flomenbaun" />
+    <title>Practica Variables en JavaScript</title>
+    <link rel="stylesheet" href="../../css/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../css/style.css" />
+  </head>
+  <body>
+    <header>
+      <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="#">JavaScript</a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+              <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="#"
+                  >Inicio</a
+                >
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#">Trabajos Practicos</a>
+              </li>
+            </ul>
+            <form class="d-flex" role="search">
+              <input
+                class="form-control me-2"
+                type="search"
+                placeholder="Buscar"
+                aria-label="Search"
+              />
+              <button class="btn btn-outline-success" type="submit">
+                Buscar
+              </button>
+            </form>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container mt-5">
+      <h2>Ejercicio 10</h2>
+      <pre >
+        Realiza un script que pida número de filas y columnas y escriba una tabla. 
+        Dentro de cada una de las celdas deberá escribirse un número consecutivo en orden descendente. 
+        Si, por ejemplo, la tabla es de 7×5 los números irán del 35 al 1.
+      </pre>
+
+      <div class="text-center mt-4">
+        <button id="empezarBtn" class="btn btn-primary">Empezar</button>
+      </div>
+
+      <div id="codigoContainer" class="mt-4 d-none">
+        <h4 class="text-center mb-3">Código ejecutado:</h4>
+        <pre class="bg-dark text-light p-3 rounded"><code id="codigoEjecutado">    const filas = parseInt(prompt("Introduce el número de filas:"));
+    const columnas = parseInt(prompt("Introduce el número de columnas:"));
+
+    if (isNaN(filas) || isNaN(columnas) || filas &lt;= 0 || columnas &lt;= 0) {
+      alert("Por favor, introduce números válidos.");
+    } else {
+      let numero = filas * columnas;
+      let contenidoTabla = `&lt;table class="table table-bordered table-striped text-center align-middle"&gt;`;
+
+      for (let i = 0; i &lt; filas; i++) {
+        contenidoTabla += "&lt;tr&gt;";
+        for (let j = 0; j &lt; columnas; j++) {
+          contenidoTabla += `&lt;td&gt;${numero}&lt;/td&gt;`;
+          numero--;
+        }
+        contenidoTabla += "&lt;/tr&gt;";
+      }
+
+      contenidoTabla += "&lt;/table&gt;";
+    }</code></pre>
+        <h4>Salida:</h4>
+        <p id="salida" class="mb-0"></p>
+      </div>
+    </main>
+
+    <footer class="bg-body-secondary text-center text-lg-start">
+      <div class="text-center p-3" style="background-color: rgba(0, 0, 0, 0.2)">
+        © 2024 Copyright:
+        <a class="text-info" href="https://github.com/duncann555"
+          >Seba Flomenbaun</a
+        >
+      </div>
+    </footer>
+
+    <script src="../../js/bootstrap.min.js"></script>
+    <script src="../../js/buclesTP/Ejercicio10.js"></script>
+  </body>
+</html>
